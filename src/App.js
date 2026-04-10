@@ -98,11 +98,11 @@ function App() {
               className="p-6 bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl shadow-xl hover:shadow-blue-500/20 hover:shadow-2xl transition duration-300"
             >
               {/* Image */}
-              <img
-                src={project.image}
-                alt={project.title}
-                className="rounded-lg mb-3"
-              />
+             <img
+  src={project.image}
+  alt={project.title}
+  className="w-full h-48 object-cover rounded-lg mb-3"
+/>
 
               <h3 className="text-xl font-bold">{project.title}</h3>
 
