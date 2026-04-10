@@ -4,16 +4,21 @@ import { motion } from "framer-motion";
 function App() {
   const projects = [
     {
-      title: "Myntra Clone",
-      desc: "E-commerce frontend clone with responsive UI, product listing, and modern design inspired by Myntra.",
-      link: "https://boisterous-strudel-e6c314.netlify.app/"
+      title: "Todo App",
+      desc: "Task management app with add, edit, delete, filter and local storage support.",
+      link: "https://magical-otter-dbc0c7.netlify.app",
+      github: "https://github.com/amankmr192-ops/todo-app",
+      tech: ["React", "Tailwind", "LocalStorage"],
+      image: "https://via.placeholder.com/400x200"
     },
     {
-    title: "Todo App",
-    desc: "Task management app with add, delete, filter and local storage support.",
-    link: "https://todoappbyaman192.netlify.app/",
-    github: "https://github.com/amankmr192-ops/todo-app"
-  }
+      title: "Myntra Clone",
+      desc: "E-commerce frontend clone with responsive UI and product listing.",
+      link: "https://boisterous-strudel-e6c314.netlify.app/",
+      github: "#",
+      tech: ["HTML", "CSS", "JavaScript"],
+      image: "https://via.placeholder.com/400x200"
+    }
   ];
 
   return (
@@ -43,6 +48,14 @@ function App() {
           Full Stack Developer | React | Python <br />
           Building modern, scalable web applications 🚀
         </p>
+
+        {/* Resume Button */}
+        <a
+          href="#"
+          className="mt-6 inline-block px-6 py-3 bg-blue-500 rounded-lg hover:bg-blue-600 transition"
+        >
+          Download Resume
+        </a>
       </section>
 
       {/* About */}
@@ -80,33 +93,50 @@ function App() {
               key={index}
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.2 }}
+              transition={{ delay: index * 0.2 }}
               whileHover={{ scale: 1.05 }}
-              className="p-6 bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl shadow-xl transition duration-300"
+              className="p-6 bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl shadow-xl hover:shadow-blue-500/20 hover:shadow-2xl transition duration-300"
             >
+              {/* Image */}
+              <img
+                src={project.image}
+                alt={project.title}
+                className="rounded-lg mb-3"
+              />
+
               <h3 className="text-xl font-bold">{project.title}</h3>
 
               <p className="text-gray-400 mt-2">{project.desc}</p>
 
-              <div className="mt-4 flex gap-4">
-  <a
-    href={project.link}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="px-4 py-2 bg-blue-500/20 border border-blue-400 rounded-lg text-blue-300 hover:bg-blue-500/30 transition"
-  >
-    Live →
-  </a>
+              {/* Tech Stack */}
+              <div className="flex gap-2 mt-3 flex-wrap">
+                {project.tech.map((t, i) => (
+                  <span key={i} className="text-xs bg-gray-700 px-2 py-1 rounded">
+                    {t}
+                  </span>
+                ))}
+              </div>
 
-  <a
-    href={project.github}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="px-4 py-2 bg-gray-700/40 border border-gray-500 rounded-lg text-gray-300 hover:bg-gray-700/60 transition"
-  >
-    GitHub →
-  </a>
-</div>
+              {/* Buttons */}
+              <div className="mt-4 flex gap-4">
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 bg-blue-500/20 border border-blue-400 rounded-lg text-blue-300 hover:bg-blue-500/30 transition"
+                >
+                  Live →
+                </a>
+
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 bg-gray-700/40 border border-gray-500 rounded-lg text-gray-300 hover:bg-gray-700/60 transition"
+                >
+                  GitHub →
+                </a>
+              </div>
             </motion.div>
           ))}
         </div>
@@ -116,18 +146,25 @@ function App() {
       <section id="contact" className="p-10 max-w-4xl mx-auto">
         <h2 className="text-3xl font-semibold mb-4">Contact</h2>
 
-        <p className="text-gray-400 mb-2">
-          Email: <span className="text-white">amankmr192@gmail.com</span>
-        </p>
+        <div className="space-y-3 text-gray-300">
+          <p>Email: <span className="text-white">amankmr192@gmail.com</span></p>
 
-        <a
-          href="https://github.com/amankmr192-ops"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-blue-400 hover:underline"
-        >
-          GitHub Profile
-        </a>
+          <a
+            href="https://github.com/amankmr192-ops"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block text-blue-400 hover:underline"
+          >
+            GitHub
+          </a>
+
+          <a
+            href="#"
+            className="block text-blue-400 hover:underline"
+          >
+            LinkedIn
+          </a>
+        </div>
       </section>
 
       {/* Footer */}
